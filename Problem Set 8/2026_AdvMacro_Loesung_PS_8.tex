@@ -134,9 +134,9 @@ A time series $Y_t$ is weakly stationary if:
 \end{enumerate}
 
   \end{alertblock}
-That is, a covariance stationary time series has no trend. 
+That is, a covariance-stationary time series has no trend. 
 
-\textbf{Example:} Consider the AR(1) $Y_t = \rho Y_{t-1} + \varepsilon_t$ where $\varepsilon_t \sim \mathcal{N} (0,1)$ and $\rho < 1$. 
+\textbf{Example:} Consider the AR(1) $Y_t = \rho Y_{t-1} + \varepsilon_t$ where $\varepsilon_t \sim \mathcal{N} (0,1)$ and $|\rho | < 1$. 
 
 When allowing for a \textcolor{HD}{deterministic trend}, a process is called trend stationary
 $$
@@ -184,7 +184,7 @@ $$
 
 \begin{frame}{Motivation: How can we see the business cycle in the data?} 
 \begin{figure}[hbt]
-  \includegraphics[width=0.9\textwidth]{figures/Figure1GermanGDP.png} \vspace{-0.8cm} 
+  \includegraphics[width=0.9\textwidth]{figures/Figure1GermanGDP.png} \vspace{-0.4cm} 
   \caption{Real German GDP (seasonally-adjusted) as a measure of real activity.}
 \end{figure}
 \end{frame}
@@ -249,9 +249,9 @@ $$
 \begin{frame}{Hodrick–Prescott filter} 
  \metroset{block=fill}
   \begin{alertblock}{Hodrick–Prescott filter}
-The Hodrick–Prescott filter filter formally captures the tradeoff between a smooth and a time varying trend growth rate: 
+The Hodrick–Prescott filter  formally captures the tradeoff between a smooth and a time varying trend growth rate: 
 $$
-\min \sum_t c_t^2+\lambda \sum_t v_t^2 = \min \left\{\sum_{t=1}^T\left(y_t-\tau_t\right)^2+\lambda \sum_{t=1}^T\left(\Delta z_t-\Delta z_{t-1}\right)^2\right\} $$
+\min_{\{z_t\}_{t=1}^T} \sum_{t=1}^T c_t^2+\lambda \sum_{t=3}^T v_t^2 = \min_{\{z_t\}_{t=1}^T} \left\{\sum_{t=1}^T\left(y_t-z_t\right)^2+\lambda \sum_{t=3}^T\left(\Delta z_t-\Delta z_{t-1}\right)^2\right\} $$
 where $\lambda$ captures how much one cares about the smoothness of the trend and $\Delta z_t = z_t - z_{t-1}$. 
 \end{alertblock}
        
@@ -292,7 +292,7 @@ Briefly discuss the role of $\lambda$ for the estimated trend. What are the pote
 
 The HP filter formally captures the tradeoff between a smooth and a time-varying trend growth rate: 
 $$
-\min \sum_t c_t^2+\lambda \sum_t v_t^2 = \min \left\{\sum_{t=1}^T\left(y_t-\tau_t\right)^2+\lambda \sum_{t=1}^T\left(\Delta z_t-\Delta z_{t-1}\right)^2\right\} $$
+\min_{\{z_t\}_{t=1}^T} \sum_{t=1}^T c_t^2+\lambda \sum_{t=3}^T v_t^2 = \min_{\{z_t\}_{t=1}^T} \left\{\sum_{t=1}^T\left(y_t-z_t\right)^2+\lambda \sum_{t=3}^T\left(\Delta z_t-\Delta z_{t-1}\right)^2\right\} $$
 where $\lambda$ captures how much one cares about the smoothness of the trend and $\Delta z_t = z_t - z_{t-1}$. 
 
 \end{frame} 
