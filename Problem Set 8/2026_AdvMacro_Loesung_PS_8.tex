@@ -18,6 +18,10 @@
 \definecolor{gray}{rgb}{0.66, 0.66, 0.66}
 \definecolor{maroon}{rgb}{0.5, 0.0, 0.0}
 \definecolor{cadmiumgreen}{rgb}{0.0, 0.42, 0.24}
+\definecolor{shockred}{HTML}{C61826}
+\definecolor{knownblue}{HTML}{0072B2}
+\newcommand{\shock}[1]{{\color{shockred}#1}}
+\newcommand{\known}[1]{{\color{knownblue}#1}}
 \title{\textcolor{HD}{Advanced Macroeconomics }}
 \subtitle{\textcolor{HD}{Tutorial 8: Empirical Business Cycles \& Stochastic Processes}}
 \date{\today}
@@ -414,6 +418,53 @@ What are the time-zero expectations of $\ln A_1$, $\ln A_2$, $\ln A_3$ and $\ln 
 \begin{frame}{Stochastic Processes} 
 	
 \end{frame}
+
+
+\begin{frame}{Stochastic Processes (for $t=3$)} 
+
+\textbf{From the previous question:} 
+\begin{equation*}
+\ln A_3 = \known{\bar{A} + 3g + \rho_A^{3} (\ln A_0 - \bar{A})} + \shock{\rho_A^{2} \varepsilon_{A,1} + \rho_A \varepsilon_{A,2} + \varepsilon_{A,3}}
+\end{equation*}
+\textbf{Take $E_0\{\cdot\}$ and use linearity}
+\begin{align*}
+E_0\{\ln A_3\} = {} & E_0\bigl\{\known{\bar{A} + 3g + \rho_A^{3} (\ln A_0 - \bar{A})}\bigr\} + \rho_A^{2}\, E_0\{\shock{\varepsilon_{A,1}}\} + \rho_A\, E_0\{\shock{\varepsilon_{A,2}}\} + E_0\{\shock{\varepsilon_{A,3}}\}
+\end{align*}
+\begin{itemize}
+  \item \known{$\bar{A}$, $g$, $\rho_A$} are constants and $A_0$ is given, so it is known at $t=0$. 
+  \item \shock{i.i.d.\ shocks with mean zero, so unpredictable at $t=0$} 
+\end{itemize}
+\begin{align*}
+E_0\{\ln A_3\} &= \known{\bar{A} + 3g + \rho_A^{3} (\ln A_0 - \bar{A})} + \rho_A^{2} \cdot \shock{0} + \rho_A \cdot \shock{0} + \shock{0}\\
+&= \known{\bar{A} + 3g + \rho_A^{3} (\ln A_0 - \bar{A})}
+\end{align*}
+\end{frame}
+
+\begin{frame}{Stochastic Processes ($\ln A_\infty$)}
+
+\textbf{Iterate forward $k$ periods} (same pattern as $\ln A_1$, $\ln A_2$, $\ln A_3$)
+\begin{equation*}
+\ln A_k = \known{\bar{A} + k g + \rho_A^{k} (\ln A_0 - \bar{A})} + \shock{\rho_A^{k-1} \varepsilon_{A,1} + \dots + \rho_A \varepsilon_{A,k-1} + \varepsilon_{A,k}}
+\end{equation*}
+\textbf{Take $E_0\{\cdot\}$}\quad All shocks have $E_0\{\shock{\varepsilon_{A,t}}\} = 0$, so they drop out:
+\begin{equation*}
+E_0\{\ln A_k\} = \known{\bar{A} + k g + \rho_A^{k} (\ln A_0 - \bar{A})}
+\end{equation*}
+\textbf{Let $k \to \infty$}
+\begin{equation*}
+E_0\{\ln A_\infty\} = \lim_{k \to \infty} E_0\{\ln A_k\}
+= \bar{A} + \lim_{k \to \infty} \bigl\{ \underbrace{k g}_{\text{trend}} + \underbrace{\rho_A^{k} (\ln A_0 - \bar{A})}_{\text{initial condition}} \bigr\}
+\end{equation*}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Initial condition: \; $\rho_A^{k} (\ln A_0 - \bar{A}) \to 0$ \; if $|\rho_A| < 1$ \;$\Rightarrow$\; $A_0$ is forgotten
+\item Trend: \; $k g = 0$ \; if $g = 0$, \quad $k g \to \infty$ \; if $g > 0$
+\end{itemize}
+
+\smallskip
+\textbf{Result} for $|\rho_A| < 1$:\quad
+$E_0\{\ln A_\infty\} = \begin{cases} \bar{A} & \text{if } g = 0\\ +\infty & \text{if } g > 0 \end{cases}$
+\end{frame}
+
 
 
 \begin{frame}{Stochastic Processes} 
